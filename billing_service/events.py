@@ -5,8 +5,8 @@ class OrderEvent(str, Enum):
     CREATED = "created"
     PAID = "paid"
     CANCELLED = "cancelled"
+    REFUNDED = "refunded"
 
 
 def emit_refund(bus, order_id):
-    # refunds were a manual back-office action; reuse CANCELLED for now
-    bus.publish(OrderEvent.CANCELLED, order_id=order_id)
+    bus.publish(OrderEvent.REFUNDED, order_id=order_id)
